@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOTENOW — Plateforme d'Élection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER / NAV — inspired by ELECTORA image layout -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo">VOTENOW</span>
+        <span class="brand-sub">JE VOTE, DONC JE SUIS</span>
+      </div>
+      <nav class="main-nav" id="main-nav">
+        <a href="#" class="nav-link" data-section="home">Accueil</a>
+        <a href="#" class="nav-link" data-section="admin">Les Candidats</a>
+        <a href="#" class="nav-link nav-highlight" data-section="vote">VOTER</a>
+        <a href="#" class="nav-link" data-section="results">Résultats</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section class="page-section active" id="home">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-noise"></div>
+        <div class="hero-lines"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Université Iba Der Thiam de Thiès</p>
+        <h1 class="hero-title">VOTENOW</h1>
+        <p class="hero-tagline">La plateforme d'élection transparente<br>et sécurisée pour votre institution</p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" data-section="admin">Les Candidats</button>
+          <button class="btn-hero-black" data-section="vote">VOTER</button>
+          <button class="btn-hero-ghost" data-section="results">Voir les Résultats</button>
+        </div>
+      </div>
+      <div class="hero-stats-bar">
+        <div class="stat-item">
+          <span class="stat-num" id="homeTotal">0</span>
+          <span class="stat-label">Votes enregistrés</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="homeCands">0</span>
+          <span class="stat-label">Candidats</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="homeLeader">—</span>
+          <span class="stat-label">En tête</span>
+        </div>
+      </div>
+      <div class="hero-ticker">
+        <div class="ticker-track" id="ticker-track">
+          <span>VOTE EN TOUTE CONFIANCE</span>
+          <span>&bull;</span>
+          <span>RÉSULTATS EN TEMPS RÉEL</span>
+          <span>&bull;</span>
+          <span>ANTI DOUBLE VOTE</span>
+          <span>&bull;</span>
+          <span>VOTE EN TOUTE CONFIANCE</span>
+          <span>&bull;</span>
+          <span>RÉSULTATS EN TEMPS RÉEL</span>
+          <span>&bull;</span>
+          <span>ANTI DOUBLE VOTE</span>
+          <span>&bull;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOTE SECTION -->
+  <section class="page-section" id="vote">
+    <div class="section-wrapper">
+      <div class="section-header-block">
+        <p class="section-label">Participez</p>
+        <h2 class="section-title">VOTER</h2>
+        <p class="section-desc">Identifiez-vous, choisissez votre candidat et validez votre vote.</p>
+      </div>
+
+      <div class="vote-layout">
+        <div class="vote-step" id="step-identity">
+          <div class="step-badge">01</div>
+          <h3 class="step-title">Identification</h3>
+          <div class="form-group">
+            <label for="votant" class="form-label">Votre identifiant / matricule</label>
+            <input type="text" id="votant" class="form-input" placeholder="Ex: M20240001 ou Jean Diallo" autocomplete="off">
+          </div>
+          <button class="btn-step" id="btn-next-step">Continuer &rarr;</button>
+        </div>
+
+        <div class="vote-step locked" id="step-candidate">
+          <div class="step-badge">02</div>
+          <h3 class="step-title">Choisir un candidat</h3>
+          <div id="choix_cand" class="candidates-vote-grid"></div>
+        </div>
+
+        <div class="vote-step locked" id="step-confirm">
+          <div class="step-badge">03</div>
+          <h3 class="step-title">Confirmer</h3>
+          <div class="confirm-summary">
+            <div class="summary-row"><span>Identifiant</span><strong id="summary-id">—</strong></div>
+            <div class="summary-row"><span>Candidat</span><strong id="summary-cand">—</strong></div>
+          </div>
+          <button class="btn-vote-final" id="btn-vote-final">Valider mon vote</button>
+        </div>
+      </div>
+
+      <div id="voteMessage" class="toast hidden"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section class="page-section" id="results">
+    <div class="section-wrapper">
+      <div class="section-header-block">
+        <p class="section-label">En temps réel</p>
+        <h2 class="section-title">RÉSULTATS</h2>
+        <p class="section-desc">Classement des candidats et décompte des voix.</p>
+      </div>
+
+      <div class="results-meta">
+        <div class="meta-card">
+          <span class="meta-num" id="totalVotes">0</span>
+          <span class="meta-label">Votes totaux</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-num" id="totalCandidates">0</span>
+          <span class="meta-label">Candidats</span>
+        </div>
+      </div>
+
+      <div id="gagnant" class="winner-banner hidden">
+        <div class="winner-tag">EN TÊTE</div>
+        <div class="winner-name" id="gagnant_nom">—</div>
+        <div class="winner-votes" id="gagnant_voix">— voix</div>
+      </div>
+
+      <div id="affiche_voix_list" class="results-list"></div>
+
+      <div class="results-actions">
+        <button class="btn-outline" onclick="updateResults()">Rafraîchir</button>
+        <button class="btn-danger" onclick="resetAll()">Réinitialiser tout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN SECTION -->
+  <section class="page-section" id="admin">
+    <div class="section-wrapper">
+      <div class="section-header-block">
+        <p class="section-label">Gestion</p>
+        <h2 class="section-title">LES CANDIDATS</h2>
+        <p class="section-desc">Ajoutez et gérez les candidats de l'élection.</p>
+      </div>
+
+      <div class="admin-layout">
+        <div class="admin-form-card">
+          <h3 class="card-title">Ajouter un candidat</h3>
+          <form id="cand_formul" class="admin-form" novalidate>
+            <div class="form-group">
+              <label for="cand_nom" class="form-label">Nom du candidat</label>
+              <input type="text" id="cand_nom" class="form-input" placeholder="Ex: Aminata Diallo" required>
+            </div>
+            <div class="form-group">
+              <label for="cand_slogan" class="form-label">Slogan</label>
+              <input type="text" id="cand_slogan" class="form-input" placeholder="Ex: Pour un avenir meilleur" required>
+            </div>
+            <button type="submit" class="btn-primary-full">Ajouter le candidat</button>
+          </form>
+          <div id="adminMessage" class="toast hidden"></div>
+        </div>
+
+        <div class="admin-list-card">
+          <h3 class="card-title">Candidats enregistrés <span id="cand-count-badge" class="count-badge">0</span></h3>
+          <div id="cant" class="admin-candidates"></div>
+          <p class="admin-empty-msg" id="admin-empty">Aucun candidat pour l'instant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">VOTENOW</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-info">Université Iba Der Thiam de Thiès · UFR SET · L2 Informatique</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
